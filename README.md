@@ -1,104 +1,280 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+# OneStopJob 🎯
+
+> The AI-powered career copilot that eliminates 80% of the manual work in every job application.
+
+![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
+![Claude AI](https://img.shields.io/badge/Claude-Sonnet_4.5-orange?style=flat-square)
+![Firebase](https://img.shields.io/badge/Firebase-Firestore-yellow?style=flat-square&logo=firebase)
+
+## What is OneStopJob?
+
+OneStopJob is a full-stack AI platform that automates the most time-consuming parts of job applications. Paste your resume and a job posting URL — and in under 60 seconds you get a complete application package powered by Claude AI.
+
+---
+
+## Features
+
+### 🎯 Fit Score Engine
+Analyzes your resume against the job description using Claude AI and returns a detailed match score (0–100%) with breakdown across:
+- Technical skills match
+- Experience alignment
+- Education match
+- Soft skills
+
+Includes specific strengths, gaps to address, and a 2-sentence assessment summary.
+
+### 📝 Resume Optimizer
+Claude rewrites your resume bullets specifically for the target role:
+- Stronger action verbs
+- Quantified impact where possible
+- ATS keyword alignment
+- Before/after diff view with reasons for each change
+- Updated fit score after optimization
+
+### 💌 Cover Letter Generator
+Generates a tailored, human-sounding 3-paragraph cover letter for the specific role and company:
+- Fully editable in the browser
+- Export to PDF via print dialog
+- Export to .txt
+
+### 📬 Recruiter Outreach
+Finds real email addresses at the target company using Hunter.io and generates personalized cold emails for each contact:
+- Cold intro email (max 100 words)
+- Follow-up email (max 75 words)
+- Email confidence score indicator
+
+### 💬 Application Q&A
+When filling out job application forms, paste any question you encounter and get a personalized 50-100 word answer generated from your resume and GitHub profile:
+- Specific examples from real projects
+- Sounds human, not templated
+- One-click copy to paste directly into forms
+
+### 🐙 GitHub Integration
+Connect your GitHub profile to enrich Q&A answers and outreach emails with real project context:
+- Pulls top repositories
+- Extracts languages, topics, descriptions
+- Used automatically in all AI prompts
+
+### 🔗 Job URL Scraper
+Paste any job posting URL and the app automatically extracts the job title, company name, and full job description. Works with LinkedIn, Indeed, Greenhouse, Lever, Workday, and more.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 14 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| AI | Anthropic Claude Sonnet (claude-sonnet-4-5) |
+| Database | Firebase Firestore |
+| Auth | Firebase Auth |
+| Server DB | Firebase Admin SDK |
+| Email Discovery | Hunter.io API |
+| GitHub Data | GitHub REST API (no key needed) |
+| Deployment | Vercel |
+
+---
+
+## Project Structure
+
+```
+onestopjob/
+├── app/
+│   ├── api/
+│   │   ├── analyze/route.ts      # Main pipeline: fit score + optimize + cover letter
+│   │   ├── scrape/route.ts       # Job URL scraper using Claude
+│   │   ├── github/route.ts       # GitHub profile fetcher
+│   │   ├── outreach/route.ts     # Hunter.io + cold email generator
+│   │   └── qa/route.ts           # Application Q&A answerer
+│   ├── analyze/
+│   │   └── [contextId]/
+│   │       └── page.tsx          # Results dashboard (5 tabs)
+│   ├── lib/
+│   │   └── firebase.ts           # Firebase client init
+│   └── page.tsx                  # Homepage — main input form
+├── .env.local                    # API keys (not committed)
+├── next.config.ts
+└── tsconfig.json
+```
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 18+
+- npm or yarn
+- Anthropic API key
+- Firebase project
+- Hunter.io API key (free tier works)
+
+### Installation
+
+```bash
+git clone https://github.com/shr7q/OneStopJob.git
+cd OneStopJob
+npm install
+```
+
+### Environment Variables
+
+Create a `.env.local` file in the root directory:
+
+```env
+# Anthropic
+ANTHROPIC_API_KEY=your_anthropic_api_key
+
+# Firebase Client (public)
+NEXT_PUBLIC_FIREBASE_API_KEY=your_firebase_api_key
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_project.firebasestorage.app
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
+
+# Firebase Admin (server)
+FIREBASE_CLIENT_EMAIL=firebase-adminsdk@your_project.iam.gserviceaccount.com
+FIREBASE_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----\n...\n-----END RSA PRIVATE KEY-----"
+
+# Hunter.io
+HUNTER_API_KEY=your_hunter_api_key
+```
+
+### Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How It Works
 
-## Learn More
+### Analysis Pipeline
 
-To learn more about Next.js, take a look at the following resources:
+When a user clicks **Analyze**, the following happens in sequence:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-
-# OneStopJob
-OneStopJob is an AI-powered job application assistant designed to streamline your job search process. By simply providing your resume and a job description (or a link to the job posting), OneStopJob leverages advanced AI to provide personalized fit scores, resume optimizations, tailored cover letters, and outreach messages.
-
-## 🚀 Features
-- **Job Posting Scraper**: Automatically fetch job descriptions from platforms like LinkedIn, Indeed, Greenhouse, Lever, Workday, and more, just by pasting the URL.
-- **AI-Powered Analysis**: Uses advanced AI (Google Gemini & Claude) to compare your resume against a job description.
-- **Fit Score & Resume Optimizer**: Get an instant compatibility score and actionable suggestions to tailor your resume for the specific role.
-- **Automated Cover Letters**: Generate personalized, high-quality cover letters based on your profile and the job requirements.
-- **Recruiter Outreach**: Discover the best ways to reach out to recruiters and generate customized cold-email or LinkedIn connection messages.
-- **Q&A Assistant**: Get help answering complex job application questions or preparing for interviews based on your specific background.
-- **GitHub Integration**: Connect your GitHub profile to factor your repositories and coding experience into the analysis.
-- **Export to PDF**: Generate clean, professional PDFs of your optimized materials.
-## 🛠️ Tech Stack
-- **Framework**: [Next.js](https://nextjs.org/) (App Router)
-- **Frontend**: React 19, TailwindCSS v4
-- **Backend/Database**: [Firebase](https://firebase.google.com/)
-- **AI Integration**: Google Gemini (`@google/generative-ai`) and Anthropic Claude (`@anthropic-ai/sdk`)
-- **Rich Text Editing**: TipTap
-- **Data Visualization**: Recharts
-- **PDF Generation**: React-PDF
-## 📂 Project Structure
-```text
-├── app/
-│   ├── api/            # Next.js API routes (analyze, github, outreach, qa, scrape)
-│   ├── analyze/        # Analysis results and dashboard pages
-│   ├── lib/            # Utility functions and external service integrations (firebase, gemini)
-│   ├── page.tsx        # Main landing page and input form
-│   ├── layout.tsx      # Root layout
-│   └── globals.css     # Global styles
-├── public/             # Static assets
-├── package.json        # Project dependencies and scripts
-└── README.md           # Project documentation
 ```
-## 💻 Getting Started
-### Prerequisites
-Ensure you have Node.js installed on your machine.
-### Installation
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   cd onestopjob2
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
-3. Set up environment variables:
-   Create a `.env.local` file in the root directory and add your API keys and Firebase configuration:
-   ```env
-   # Example environment variables
-   GEMINI_API_KEY=your_gemini_api_key
-   ANTHROPIC_API_KEY=your_claude_api_key
-   FIREBASE_PROJECT_ID=your_project_id
-   # Add other required Firebase or API keys
-   ```
-4. Run the development server:
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
-5. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-## 🤝 Contributing
-Contributions, issues, and feature requests are welcome! Feel free to check the issues page.
+1. POST /api/analyze
+   ├── analyzeFitScore()     → Claude returns JSON with score + breakdown
+   ├── optimizeResume()      → Claude rewrites bullets, returns diff + new score
+   ├── generateCoverLetter() → Claude writes tailored cover letter
+   └── Firestore.save()      → Saves all results, returns contextId
+
+2. Router.push(/analyze/[contextId])
+   └── Client fetches from Firestore using contextId
+```
+
+### AI Prompting Strategy
+
+Each Claude call uses structured prompting with:
+- Strict JSON output constraints
+- `safeParseJSON()` utility that handles malformed responses
+- Fallback values if parsing fails completely
+- Token limits tuned per feature (300 for Q&A, 2048 for resume optimization)
+
+### Data Flow
+
+```
+Homepage → /api/scrape (job URL) → /api/github (optional)
+        → /api/analyze (main pipeline)
+        → Firestore (save)
+        → /analyze/[contextId] (results page)
+        → /api/outreach (on demand)
+        → /api/qa (on demand, per question)
+```
+
+---
+
+## API Routes
+
+### `POST /api/analyze`
+**Body:** `{ resumeText, jobDescription, jobTitle, company, githubData }`  
+**Returns:** `{ contextId }`  
+Runs the full analysis pipeline and saves to Firestore.
+
+### `POST /api/scrape`
+**Body:** `{ url }`  
+**Returns:** `{ jobTitle, company, jobDescription }`  
+Fetches and parses a job posting URL using Claude.
+
+### `POST /api/github`
+**Body:** `{ githubUrl }`  
+**Returns:** `{ username, summary, languages, topics, repoCount, repos }`  
+Fetches public GitHub profile and repo data.
+
+### `POST /api/outreach`
+**Body:** `{ company, jobTitle, resumeText }`  
+**Returns:** `{ domain, contacts[] }` — each contact includes cold + followup emails.
+
+### `POST /api/qa`
+**Body:** `{ question, resumeText, jobDescription, jobTitle, company, githubData }`  
+**Returns:** `{ question, answer }` — 50-100 word personalized answer.
+
+---
+
+## Firebase Setup
+
+1. Create a project at [Firebase Console](https://console.firebase.google.com)
+2. Enable **Firestore** in Native mode
+3. Enable **Authentication** with Google provider
+4. Generate a **Service Account** key for Admin SDK
+5. Add all keys to `.env.local`
+
+Firestore collection structure:
+```
+jobContexts/
+└── {contextId}/
+    ├── jobTitle
+    ├── company
+    ├── jobDescription
+    ├── resumeText
+    ├── githubData
+    ├── fitScore
+    ├── optimizedResume
+    ├── coverLetter
+    ├── createdAt
+    └── status
+```
+
+---
+
+## Deployment
+
+Deploy to Vercel in one command:
+
+```bash
+npx vercel
+```
+
+Add all environment variables in the Vercel dashboard under **Settings → Environment Variables**.
+
+---
+
+## Built With ❤️ at GDSC Hackathon
+
+**Developer:** Amaan Mohammed  
+**University:** University of Maryland — College Park  
+**Program:** M.S. Applied Machine Learning
+
+---
+
+## License
+
+MIT License — feel free to fork and build on top of this.
+
+---
+
+## Roadmap
+
+- [ ] Application Tracker — Kanban board synced to Google Sheets
+- [ ] Interview Prep — AI-generated behavioral + technical questions
+- [ ] Chrome Extension — Apply from LinkedIn with one click
+- [ ] Google Calendar Integration — Auto-schedule follow-up reminders
+- [ ] Bulk Apply Mode — Apply to 10 jobs at once
